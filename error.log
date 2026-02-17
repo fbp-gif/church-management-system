@@ -1,0 +1,5 @@
+[12-Feb-2026 20:49:59 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: There is no active transaction in C:\xampp\htdocs\District-management-system\install-setup.php:130
+Stack trace:
+#0 C:\xampp\htdocs\District-management-system\install-setup.php(130): PDO->rollBack()
+#1 {main}
+  thrown in C:\xampp\htdocs\District-management-system\install-setup.php on line 130

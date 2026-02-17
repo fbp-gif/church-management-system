@@ -1,0 +1,29 @@
+RewriteEngine On
+RewriteBase /District-management-system/
+
+# Redirect to login if not authenticated
+RewriteCond %{REQUEST_URI} !^/District-management-system/modules/login\.php
+RewriteCond %{REQUEST_URI} !^/District-management-system/modules/logout\.php
+RewriteCond %{REQUEST_URI} !^/District-management-system/fix_paths\.php
+RewriteCond %{REQUEST_URI} !^/District-management-system/test_db\.php
+RewriteCond %{REQUEST_URI} \.php$
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule . /District-management-system/modules/login.php [L]
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "^\\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "(auth\.php|database\.php)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# PHP error handling
+php_flag display_errors on
+php_value error_reporting E_ALL
